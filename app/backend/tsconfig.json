@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "outDir": "./out-tsc/backend",
+    "rootDir": ".",
+    "types": ["node"],
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "noEmit": true
+  },
+  "include": ["**/*.ts"],
+  "exclude": ["node_modules", "data", "out-tsc"]
+}

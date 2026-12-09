@@ -1,0 +1,21 @@
+# Файлы, исключаемые из контекста сборки Docker.
+# Расположение: deploy/docker/Dockerfile.dockerignore (BuildKit читает его при сборке
+# через `docker build -f deploy/docker/Dockerfile`). Тот же список используется
+# в deploy/deploy.sh при упаковке исходников для отправки на сервер.
+node_modules
+app/frontend/dist
+app/frontend/.angular
+app/backend/data
+app/backend/out-tsc
+.git
+.idea
+.vscode
+/tmp
+/out-tsc
+/bazel-out
+coverage
+connect.lock
+libpeerconnection.log
+*.log
+.DS_Store
+Thumbs.db

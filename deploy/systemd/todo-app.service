@@ -1,0 +1,16 @@
+[Unit]
+Description=Todo App (Angular + Express + SQLite in Docker)
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# run.sh: удаляет старый контейнер и запускает новый из образа todo-app:local
+ExecStart=/srv/todo-app/run.sh
+ExecStop=-/usr/bin/docker stop -t 10 todo-app
+TimeoutStartSec=180
+
+[Install]
+WantedBy=multi-user.target

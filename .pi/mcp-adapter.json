@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "ssh-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "ssh-mcp",
+        "--host=212.193.5.246",
+        "--port=22",
+        "--user=root",
+        "--key=C:/Users/VKS/.ssh/id_ed25519",
+        "--timeout=1300000",
+        "--maxChars=none"
+      ],
+      "description": "SSH access to the target server: execute remote commands, manage files and processes",
+      "directTools": true
+    }
+  }
+}

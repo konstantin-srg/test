@@ -1,0 +1,66 @@
+<div class="todo-app">
+  <h1>Список дел</h1>
+
+  @if (todo.errorMessage(); as message) {
+    <div class="error-banner">
+      <span>{{ message }}</span>
+      <button type="button" class="retry-btn" (click)="todo.refresh()">Повторить</button>
+    </div>
+  }
+
+  <form class="add-form" (ngSubmit)="addTask()">
+    <input
+      #taskInput
+      type="text"
+      name="newTask"
+      [(ngModel)]="newTask"
+      placeholder="Что нужно сделать?"
+      autocomplete="off"
+      [disabled]="busy"
+    />
+    <button type="submit" [disabled]="busy">Добавить</button>
+  </form>
+
+  @if (todo.isLoading()) {
+    <p class="empty">Загрузка...</p>
+  } @else {
+    <ul class="todo-list">
+      @for (task of todo.all(); track task.id) {
+        <li class="todo-item" [class.done]="task.done">
+          <input
+            type="checkbox"
+            [checked]="task.done"
+            (change)="toggleTask(task.id)"
+            [attr.aria-label]="'Выполнено: ' + task.text"
+          />
+          <label (click)="toggleTask(task.id)">{{ task.text }}</label>
+          <button
+            type="button"
+            class="delete-btn"
+            (click)="removeTask(task.id)"
+            [attr.aria-label]="'Удалить задачу: ' + task.text"
+          >
+            &times;
+          </button>
+        </li>
+      } @empty {
+        <li class="empty">Задач пока нет</li>
+      }
+    </ul>
+
+    <div class="footer">
+      <span>
+        @if (todo.remaining() === 0) {
+          Нет активных задач
+        } @else {
+          Осталось: {{ todo.remaining() }} из {{ todo.all().length }}
+        }
+      </span>
+      @if (todo.completed() > 0) {
+        <button type="button" class="clear-btn" (click)="clearCompleted()">
+          Очистить выполненные
+        </button>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,32 @@
+{
+  "name": "todo-app",
+  "version": "0.0.0",
+  "private": true,
+  "workspaces": [
+    "app/frontend",
+    "app/backend"
+  ],
+  "scripts": {
+    "ng": "npm run ng --workspace app/frontend",
+    "start": "npm run start --workspace app/frontend",
+    "build": "npm run build --workspace app/frontend",
+    "watch": "npm run watch --workspace app/frontend",
+    "test": "npm run test --workspace app/frontend",
+    "server": "npm run server --workspace app/backend",
+    "server:prod": "npm run server:prod --workspace app/backend",
+    "dev": "concurrently -n api,web -c blue,green \"npm run server\" \"npm start\""
+  },
+  "prettier": {
+    "overrides": [
+      {
+        "files": "*.html",
+        "options": {
+          "parser": "angular"
+        }
+      }
+    ]
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

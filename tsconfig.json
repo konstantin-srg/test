@@ -1,0 +1,12 @@
+/* Solution-style tsconfig: references both workspace projects. */
+{
+  "files": [],
+  "references": [
+    {
+      "path": "./app/frontend/tsconfig.app.json"
+    },
+    {
+      "path": "./app/backend/tsconfig.json"
+    }
+  ]
+}
