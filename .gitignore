@@ -44,3 +44,6 @@ Thumbs.db
 
 # SQLite database
 /app/backend/data/
+
+# Secrets
+deploy/.env
